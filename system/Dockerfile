@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM quay.io/fedora/fedora-coreos:44.20261023.3.1@sha256:406c0b351cc860f778ab6a04c1d27b1cef3cdc1ea69b62cbdbce071b4881d8f9
+FROM quay.io/fedora/fedora-coreos:45.20261118.3.1@sha256:e936aceab105c8c3317aa42dedb1f2838ab78aee6f89a4dec7ac14130620adce
 
 # Disable SELinux
 COPY --link ./selinux/selinux.conf /etc/selinux/config
