@@ -77,4 +77,9 @@ RUN dnf install -y claude-code && dnf clean all
 # Add Wifi support
 RUN dnf install -y NetworkManager-wifi realtek-firmware && dnf clean all
 
+# Install Rex
+COPY --link ./rex/rex.repo /etc/yum.repos.d/rex.repo
+RUN dnf install -y rex && dnf clean all
+RUN systemctl enable rex.socket
+
 RUN bootc container lint
