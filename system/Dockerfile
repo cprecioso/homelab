@@ -79,6 +79,7 @@ RUN dnf install -y NetworkManager-wifi realtek-firmware && dnf clean all
 
 # Install Rex
 COPY --link ./rex/rex.repo /etc/yum.repos.d/rex.repo
+COPY --link ./rex/sysusers.conf /usr/lib/sysusers.d/rex.conf
 RUN dnf install -y rex && dnf clean all
 RUN systemctl enable rex.socket
 
