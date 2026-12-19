@@ -1,0 +1,20 @@
+services:
+  laliga-warp:
+    build: .
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    sysctls:
+      net.ipv4.ip_forward: 1
+      net.ipv4.conf.all.rp_filter: 2
+    environment:
+      # Only needed for the first login. If empty, look for a login URL in the logs.
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
+      TS_DEBUG_FIREWALL_MODE: nftables
+    volumes:
+      - state:/var/lib/laliga-warp
+
+volumes:
+  state:
