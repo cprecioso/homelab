@@ -26,7 +26,7 @@ services:
       - "${BASE_FOLDER:?error}/media:/media"
 
   radarr:
-    image: lscr.io/linuxserver/radarr:7.0.3
+    image: lscr.io/linuxserver/radarr:7.1.2
     pull_policy: always
     restart: always
     expose:
@@ -37,7 +37,7 @@ services:
       - "${BASE_FOLDER:?error}/media:/media"
 
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:5.3.1
+    image: lscr.io/linuxserver/qbittorrent:5.3.2
     pull_policy: always
     restart: always
     expose:
